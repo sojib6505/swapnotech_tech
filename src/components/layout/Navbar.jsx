@@ -3,7 +3,7 @@ import { NavLink, useLocation } from "react-router-dom";
 import { ArrowUpRight, ChevronDown, User } from "lucide-react";
 import { companyData } from "../../data/companyData";
 import logo from "../../../public/images/logo.png";
-import { NAV_CONFIG, getServiceMenuItems } from "../../data/navConfig";
+import { NAV_CONFIG, getServiceMenuItems } from "../../data/NavConfig";
 
 const INTRO_KEY = "brand-intro-played";
 
