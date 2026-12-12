@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-white text-zinc-900 font-sans antialiased;
+  }
+}
+
+/* =====================================================
+   GLOBAL SCROLL-REVEAL ANIMATIONS
+   ===================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 0.9, 0.3, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+.reveal-delay-4 { transition-delay: 0.32s; }
+.reveal-delay-5 { transition-delay: 0.40s; }
+
+.reveal-fade {
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+.reveal-fade.is-visible { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-fade {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* =====================================================
+   GLOBAL FUTURISTIC BACKGROUND UTILITIES
+   ===================================================== */
+.dot-grid-overlay {
+  background-image: radial-gradient(circle, rgba(24, 24, 27, 0.12) 1px, transparent 1.3px);
+  background-size: 26px 26px;
+}
+.dot-grid-overlay-light {
+  background-image: radial-gradient(circle, rgba(249, 115, 22, 0.07) 1px, transparent 1.3px);
+  background-size: 28px 28px;
+}
+
+/* =====================================================
+   PREMIUM CARD HOVER EFFECTS
+   ===================================================== */
+.card-premium {
+  position: relative;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s cubic-bezier(0.22, 0.9, 0.3, 1);
+}
+.card-premium:hover {
+  box-shadow: 0 20px 48px -12px rgba(249, 115, 22, 0.15), 0 4px 16px rgba(0,0,0,0.06);
+  transform: translateY(-2px);
+}
+.card-premium::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, transparent 0%, rgba(249, 115, 22, 0) 40%, rgba(249, 115, 22, 0.3) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.card-premium:hover::before {
+  opacity: 1;
+}
+
+/* =====================================================
+   ORANGE SHEEN ANIMATION (used in navbar, footer, etc.)
+   ===================================================== */
+@keyframes orange-sheen {
+  0%   { transform: translateX(-100%); }
+  60%, 100% { transform: translateX(250%); }
+}
+
+/* =====================================================
+   FLOATING ORB ANIMATIONS
+   ===================================================== */
+@keyframes orb-drift-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(-3%, 5%, 0) scale(1.06); }
+}
+@keyframes orb-drift-b {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(4%, -5%, 0) scale(1.08); }
+}
+@keyframes orb-drift-c {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(-2%, 3%, 0) scale(1.04); }
+}
+
+.orb-a { animation: orb-drift-a 18s ease-in-out infinite alternate; }
+.orb-b { animation: orb-drift-b 22s ease-in-out infinite alternate; }
+.orb-c { animation: orb-drift-c 15s ease-in-out infinite alternate; }
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-a, .orb-b, .orb-c { animation: none; }
+}
+
+/* =====================================================
+   FILTER PILL ACTIVE STATE (orange accent)
+   ===================================================== */
+.filter-pill-active {
+  background: linear-gradient(135deg, #EA580C, #F97316);
+  color: white;
+  box-shadow: 0 4px 14px -4px rgba(249, 115, 22, 0.5);
+}
+.filter-pill-inactive {
+  background: white;
+  color: #3f3f46;
+  border: 1px solid #e4e4e7;
+}
+.filter-pill-inactive:hover {
+  border-color: #FDBA74;
+  color: #18181b;
+}
+
+/* =====================================================
+   PREMIUM SECTION GRADIENT BACKGROUNDS
+   ===================================================== */
+.section-warm {
+  background: linear-gradient(180deg, #ffffff 0%, #fffbf7 100%);
+}
+.section-warm-alt {
+  background: linear-gradient(180deg, #fffbf7 0%, #fff7ed 50%, #fffbf7 100%);
+}
+.section-dark-premium {
+  background: linear-gradient(160deg, #0a0a0a 0%, #0f0f0f 50%, #09090b 100%);
+}
+
+/* =====================================================
+   PREMIUM BUTTON GLOW
+   ===================================================== */
+.btn-glow {
+  box-shadow: 0 0 0 rgba(249, 115, 22, 0);
+  transition: box-shadow 0.3s ease;
+}
+.btn-glow:hover {
+  box-shadow: 0 8px 24px -6px rgba(249, 115, 22, 0.6);
+}
+
+/* =====================================================
+   Custom subtle scrollbar (preserved)
+   ===================================================== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FAFAFA;
+}
+::-webkit-scrollbar-thumb {
+  background: #D4D4D8;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A1A1AA;
+}

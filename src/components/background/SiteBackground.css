@@ -1,0 +1,17 @@
+/* Background layer: ported from the reference (fixed video + bottom-only blur). */
+.swp-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: #030303; opacity: 0; pointer-events: none; }
+.swp-bg-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.swp-bg-blur {
+  position: absolute; inset: 0;
+  -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
+  -webkit-mask-image: linear-gradient(to top, black 0%, transparent 45%);
+          mask-image: linear-gradient(to top, black 0%, transparent 45%);
+}
+
+/* Prepared glass surface (not applied anywhere yet). */
+.swp-glass {
+  background: linear-gradient(145deg, rgba(255,255,255,.10), rgba(255,255,255,.03));
+  border: 1px solid rgba(255,255,255,.16);
+  -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 20px 50px -20px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.18);
+}

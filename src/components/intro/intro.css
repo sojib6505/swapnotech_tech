@@ -1,0 +1,153 @@
+/* =========================================================================
+   Swapno Tech intro: ported 1:1 from the supplied "Planet Jumping" reference.
+   - Everything below the marker "REFERENCE CSS" is the reference stylesheet with
+     every selector scoped under .swp-intro (generated, not hand-edited), plus
+     fonts renamed to swp-* so no global font-family is touched.
+   - Reference rules for html/body (overflow, cursor, background) are replaced by
+     the fixed overlay root below + a JS scroll lock, so the site is never affected.
+   - Only the block marked "ADDITIONS" is new (exit transition into the website).
+   ========================================================================= */
+
+/* Title font: the reference uses Aalto (not shipped). Anton is a close condensed stand-in. */
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+
+/* ---- overlay root (replaces the reference's html/body rules) ---- */
+.swp-intro { position: fixed; inset: 0; z-index: 2147483000; overflow: hidden; }
+
+/* ---- REFERENCE CSS (scoped) ---- */
+@font-face{font-family:"swp-sf";font-style:normal;font-weight:400;src:local("SF Pro"),local("SFPro-Regular")}
+@font-face{font-family:"swp-sf";font-style:normal;font-weight:700;src:local("SF Pro Display Bold"),local("SFPro-Bold")}
+@font-face{font-family:"swp-sf-thin";font-style:normal;font-weight:100;src:local("SF Pro Display Thin"),local("SFPro-Thin")}
+@font-face{font-family:"swp-aalto";font-style:normal;font-weight:400;src:local("Aalto"),local("Aalto Display")}
+.swp-intro{font-family:'swp-sf',Inter,Arial,sans-serif;color:#fff;font-synthesis:none}
+.swp-intro, .swp-intro *{box-sizing:border-box}
+.swp-intro, .swp-intro *{cursor:none!important}
+.swp-intro button, .swp-intro a{font:inherit}
+.swp-intro .experience{position:relative;width:100%;height:100%;min-height:540px;overflow:hidden;background:#0a0908}
+.swp-intro .backgrounds, .swp-intro .background, .swp-intro .shade, .swp-intro .transition-layer, .swp-intro .transition-layer video{position:absolute;inset:0;width:100%;height:100%}
+.swp-intro .background{z-index:0;object-fit:cover;opacity:0;transition:opacity .8s ease;background:#0a0908}
+.swp-intro .background.is-visible{opacity:1}
+.swp-intro .shade{z-index:1;background:linear-gradient(to bottom,transparent 52%,rgba(0,0,0,.88) 100%);pointer-events:none}
+.swp-intro .chrome{position:absolute;z-index:4;transition:opacity .45s ease,filter .45s ease}
+.swp-intro .experience.is-transitioning .chrome{opacity:0;filter:blur(8px);pointer-events:none}
+.swp-intro .header{left:clamp(18px,1.95vw,28px);right:clamp(18px,1.95vw,28px);top:clamp(18px,3.1vh,28px);display:flex;justify-content:space-between;align-items:center}
+.swp-intro .header-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+.swp-intro .nav{display:flex;align-items:center;height:42px;padding:4px 5px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:999px}
+.swp-intro .nav a{color:#fff;text-decoration:none;padding:8px 19px;border-radius:999px;line-height:1;transition:background .25s ease,color .25s ease}
+.swp-intro .nav a:hover, .swp-intro .nav a:focus-visible{background:rgba(255,255,255,.2);outline:none}
+.swp-intro .nav a.active{background:#fff;color:#000}
+.swp-intro .menu{height:42px;padding:0 20px;border:0;border-radius:999px;background:#fff;color:#000;cursor:none;transition:transform .25s ease,background .25s ease}
+.swp-intro .menu:hover, .swp-intro .menu:focus-visible{background:#e8e8e8;transform:translateY(-1px);outline:none}
+.swp-intro .planet-list{left:clamp(18px,1.95vw,28px);top:50%;transform:translateY(-43%);display:flex;flex-direction:column;gap:6px;font-size:16px}
+.swp-intro .planet-item{display:flex;align-items:center;min-height:20px;white-space:nowrap}
+.swp-intro .planet-item.active{font-size:18px;font-weight:700;gap:8px}
+.swp-intro .planet-item.active:before{content:'';width:16px;height:16px;flex:0 0 16px;border-radius:50%;background:#fff}
+.swp-intro .portal-wrap{left:50%;top:50%;width:min(320px,31vw);transform:translate(-50%,-54%);perspective:none}
+.swp-intro .portal-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:16px;opacity:0}
+.swp-intro .portal-heading strong{font-size:18px;margin-left:8px}
+.swp-intro .portal{position:relative;display:block;width:100%;aspect-ratio:320/350;padding:0;overflow:visible;border:0;border-radius:90px;background:transparent;cursor:none;box-shadow:none;transform:none!important;outline:none}
+.swp-intro .portal:focus-visible{outline:1px solid rgba(255,255,255,.9);outline-offset:12px;border-radius:90px}
+.swp-intro .portal video, .swp-intro .portal img{visibility:hidden;position:absolute;width:1px;height:1px;pointer-events:none;opacity:0}
+.swp-intro .portal-canvas{position:fixed;inset:0;z-index:3;width:100%;height:100%;pointer-events:none}
+.swp-intro .scene-canvas{display:none}
+.swp-intro .planet-content{left:clamp(28px,4vw,58px);right:clamp(28px,3vw,44px);bottom:clamp(24px,3vh,30px);display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.swp-intro .planet-content h1{font-family:'swp-aalto',Anton,'Arial Narrow',Arial,sans-serif;font-size:clamp(128px,21.8vw,314px);font-weight:400;line-height:.72;margin:0 0 -.04em;letter-spacing:0;transform:translateX(-32px);opacity:0;white-space:nowrap}
+.swp-intro .planet-content dl{width:min(447px,34vw);margin:0;font-size:16px}
+.swp-intro .fact{display:grid;grid-template-columns:138px 1fr;gap:18px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.48);opacity:0}
+.swp-intro .fact:last-child{border-bottom:0}
+.swp-intro .fact dt{font-weight:700}
+.swp-intro .fact dd{margin:0;color:rgba(255,255,255,.92)}
+.swp-intro .transition-layer{display:none}
+.swp-intro .loading{position:absolute;z-index:12;left:50%;bottom:30px;transform:translateX(-50%);opacity:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;transition:opacity .2s;white-space:nowrap}
+.swp-intro .experience.is-loading .loading{opacity:.8}
+.swp-intro .experience.is-transitioning .header, .swp-intro .experience.is-transitioning .planet-list{opacity:1;filter:none;pointer-events:auto}
+.swp-intro .experience.is-transitioning .shade{opacity:1}
+.swp-intro .experience.is-committing .background{transition:none!important}
+.swp-intro .preloader{position:absolute;inset:0;z-index:20;background:#000;overflow:hidden;transition:opacity .8s ease}
+.swp-intro .preloader video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.swp-intro .preloader-shade{position:absolute;inset:auto 0 0;height:35%;background:linear-gradient(to bottom,transparent,#000)}
+.swp-intro .preloader.is-background{z-index:0;opacity:0;pointer-events:none}
+.swp-intro .preloader.is-background .preloader-shade{opacity:0}
+.swp-intro .floating-logo{filter:var(--swp-logo-filter,none);position:fixed;z-index:22;left:50%;top:50%;width:var(--swp-lw,59px);height:var(--swp-lh,58px);transform:translate(-50%,-50%);object-fit:contain;will-change:left,top,width,height,transform;transition:left 2s cubic-bezier(.16,1,.3,1),top 2s cubic-bezier(.16,1,.3,1),width 2s cubic-bezier(.16,1,.3,1),height 2s cubic-bezier(.16,1,.3,1),transform 2s cubic-bezier(.16,1,.3,1)}
+.swp-intro .floating-logo.is-docked{left:clamp(18px,1.95vw,28px);top:clamp(18px,3.1vh,28px);width:var(--swp-dw,37px);height:var(--swp-dh,36px);transform:none}
+.swp-intro .floating-logo.is-settled{z-index:5}
+.swp-intro .preloader-count{position:fixed;z-index:22;left:50%;bottom:clamp(22px,3.1vh,28px);display:flex;align-items:flex-end;gap:4px;transform:translateX(-50%);font-family:'swp-sf',Inter,Arial,sans-serif;line-height:1}
+.swp-intro .preloader-count>span:first-child{font-family:'swp-sf-thin','swp-sf',Inter,Arial,sans-serif;font-size:64px;font-weight:100}
+.swp-intro .preloader-count .percent{font-size:24px;padding-bottom:4px}
+.swp-intro .preloader-count.is-leaving{animation:preload-count-out .75s cubic-bezier(.22,1,.36,1) both}
+@keyframes preload-count-out{to{opacity:0;filter:blur(7px);transform:translate(-50%,-34px)}}
+.swp-intro:not(.preload-complete) .custom-cursor{opacity:0!important}
+.swp-intro .custom-cursor{display:block;position:fixed;left:0;top:0;z-index:100;width:1px;height:1px;pointer-events:none;opacity:0;transition:opacity .2s ease}
+.swp-intro .custom-cursor.is-visible{opacity:1}
+.swp-intro .cursor-dot, .swp-intro .cursor-orbit{position:absolute;left:0;top:0;border-radius:50%;transform:translate(-50%,-50%)}
+.swp-intro .cursor-dot{width:12px;height:12px;background:#fff}
+.swp-intro .cursor-orbit{width:36px;height:36px;border:1px solid #fff;background:rgba(255,255,255,.4);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.swp-intro .custom-cursor.is-enter .cursor-orbit{transform:translate(-50%,-50%) scale(1.16)}
+.swp-intro .cursor-label{position:absolute;top:26px;left:0;transform:translateX(-50%) translateY(-4px);font:16px/1.2 'swp-sf',Inter,Arial,sans-serif;white-space:nowrap;opacity:0;transition:opacity .2s ease,transform .3s cubic-bezier(.22,1,.36,1)}
+.swp-intro .custom-cursor.is-enter .cursor-label{opacity:1;transform:translateX(-50%) translateY(0)}
+.swp-intro:not(.intro-ready) .header, .swp-intro:not(.intro-ready) .planet-list, .swp-intro:not(.intro-ready) .planet-content h1, .swp-intro:not(.intro-ready) .planet-content .fact{opacity:0}
+.swp-intro.intro-ready .header{animation:reveal-down .9s cubic-bezier(.22,1,.36,1) .1s both}
+.swp-intro.intro-ready .planet-list{animation:reveal-side .9s cubic-bezier(.22,1,.36,1) .65s both}
+.swp-intro .content-revealing h1{animation:title-rise 1.05s cubic-bezier(.16,1,.3,1) both}
+.swp-intro .content-revealing .fact{animation:fact-rise .72s cubic-bezier(.22,1,.36,1) both}
+.swp-intro .content-revealing .fact:nth-child(1){animation-delay:.52s}
+.swp-intro .content-revealing .fact:nth-child(2){animation-delay:.68s}
+.swp-intro .content-revealing .fact:nth-child(3){animation-delay:.84s}
+.swp-intro .content-revealing .fact:nth-child(4){animation-delay:1s}
+.swp-intro .mask-revealing .portal-heading{animation:portal-caption .85s cubic-bezier(.22,1,.36,1) both}
+.swp-intro .planet-list.is-switching .planet-item{animation:menu-row .58s cubic-bezier(.22,1,.36,1) both}
+.swp-intro .planet-list.is-switching .planet-item:nth-child(1){animation-delay:.02s}
+.swp-intro .planet-list.is-switching .planet-item:nth-child(2){animation-delay:.05s}
+.swp-intro .planet-list.is-switching .planet-item:nth-child(3){animation-delay:.08s}
+.swp-intro .planet-list.is-switching .planet-item:nth-child(4){animation-delay:.11s}
+.swp-intro .planet-list.is-switching .planet-item:nth-child(5){animation-delay:.14s}
+.swp-intro .planet-list.is-switching .planet-item:nth-child(6){animation-delay:.17s}
+.swp-intro .planet-list.is-switching .planet-item:nth-child(7){animation-delay:.2s}
+.swp-intro .planet-list.is-switching .planet-item:nth-child(8){animation-delay:.23s}
+.swp-intro .planet-list.is-switching .planet-item.active:before{animation:active-dot .55s cubic-bezier(.22,1,.36,1) .18s both}
+@keyframes reveal-down{from{opacity:0;filter:blur(8px);transform:translateY(-18px)}to{opacity:1;filter:blur(0);transform:translateY(0)}}
+@keyframes reveal-side{from{opacity:0;filter:blur(8px);transform:translate(-20px,-43%)}to{opacity:1;filter:blur(0);transform:translate(0,-43%)}}
+@keyframes title-rise{from{opacity:0;filter:blur(12px);transform:translate(-32px,42px)}to{opacity:1;filter:blur(0);transform:translate(-32px,0)}}
+@keyframes fact-rise{from{opacity:0;filter:blur(7px);transform:translateY(18px)}to{opacity:1;filter:blur(0);transform:translateY(0)}}
+@keyframes portal-caption{from{opacity:0;filter:blur(7px);transform:translateY(22px)}to{opacity:1;filter:blur(0);transform:translateY(0)}}
+@keyframes menu-row{from{opacity:.35;transform:translateX(-8px)}to{opacity:1;transform:translateX(0)}}
+@keyframes active-dot{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+@media(max-width:900px){
+  .swp-intro .nav{display:none}
+  .swp-intro .portal-wrap{width:min(300px,48vw)}
+  .swp-intro .planet-content h1{width:35vw;flex:0 0 35vw;font-size:clamp(105px,18vw,155px);letter-spacing:-.08em;transform:translateX(-18px) scaleX(.78);transform-origin:left bottom}
+  .swp-intro .planet-content dl{width:43vw;flex:0 0 43vw}
+  .swp-intro .fact{grid-template-columns:110px 1fr}
+  .swp-intro .planet-list{font-size:14px}
+  .swp-intro .planet-item.active{font-size:16px}
+}
+@media(max-width:640px){
+  .swp-intro .experience{min-height:600px}
+  .swp-intro .planet-list{display:none}
+  .swp-intro .portal-wrap{top:44%;width:min(260px,66vw)}
+  .swp-intro .planet-content{left:18px;right:18px;bottom:18px;display:block}
+  .swp-intro .planet-content h1{font-size:clamp(98px,30vw,160px);margin-bottom:20px}
+  .swp-intro .planet-content dl{width:100%;font-size:13px}
+  .swp-intro .fact{grid-template-columns:92px 1fr;padding:5px 0}
+  .swp-intro .portal-heading{font-size:14px}
+  .swp-intro .portal-heading strong{font-size:16px}
+  .swp-intro .menu{height:38px}
+  .swp-intro .portal{border-radius:70px}
+}
+@media(prefers-reduced-motion:reduce){
+  .swp-intro, .swp-intro *{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+  .swp-intro .portal{transform:none!important}
+}
+
+/* ---- ADDITIONS: leaving the intro and revealing the existing website ---- */
+.swp-intro .experience { transition: opacity .9s ease; }
+.swp-intro.is-exit-fade .experience { opacity: 0; }
+.swp-intro.is-exiting { pointer-events: none; }
+
+/* ---- ADDITIONS: hero-image background (replaces the black / per-scene video backgrounds) ---- */
+.swp-intro .hero-bg { position: absolute; inset: 0; z-index: 1; overflow: hidden; background: #0a0908; opacity: 0; transition: opacity .8s ease; }
+.swp-intro.preload-complete .hero-bg { opacity: 1; }
+.swp-intro .hero-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.swp-intro .hero-bg::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 42%, transparent 35%, rgba(0,0,0,.45) 100%),
+              linear-gradient(to bottom, rgba(0,0,0,.35), transparent 28%); }

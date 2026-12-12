@@ -1,0 +1,47 @@
+/* Glass treatment for the sections below the Hero. Applies ONLY to elements that
+   useGlassSurfaces tagged with data-swp-glass, so the Hero and everything else are untouched.
+   Tune the look with these numbers: */
+:root {
+  --swp-light-section: .90;  /* white tint over the video behind light sections   */
+  --swp-light-card: .50;     /* white tint on light cards (keeps dark text readable) */
+  --swp-dark-section: .40;
+  --swp-dark-card: .50;
+  --swp-blur: 10px;
+}
+@media (max-width: 768px) { :root { --swp-blur: 4px; } }
+
+[data-swp-glass] {
+  -webkit-backdrop-filter: blur(var(--swp-blur)) saturate(150%);
+          backdrop-filter: blur(var(--swp-blur)) saturate(150%);
+}
+
+/* backgrounds must beat the components' own solid colours / inline styles */
+[data-swp-glass="light"][data-swp-tier="section"] { background: rgba(255,255,255,var(--swp-light-section)) !important; }
+[data-swp-glass="light"][data-swp-tier="card"] {
+  background: linear-gradient(145deg, rgba(255,255,255,calc(var(--swp-light-card) + .1)), rgba(255,255,255,calc(var(--swp-light-card) - .08))) !important;
+}
+[data-swp-glass="dark"][data-swp-tier="section"] { background: rgba(9,9,11,var(--swp-dark-section)) !important; }
+[data-swp-glass="dark"][data-swp-tier="card"] {
+  background: linear-gradient(145deg, rgba(24,24,27,calc(var(--swp-dark-card) + .1)), rgba(9,9,11,calc(var(--swp-dark-card) - .06))) !important;
+}
+
+/* :where() keeps these at zero specificity, so each component's own hover borders/shadows still win */
+:where([data-swp-glass][data-swp-tier="card"]) {
+  border-color: rgba(255,255,255,.45);
+  box-shadow: 0 18px 44px -18px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.55);
+}
+:where([data-swp-glass="dark"][data-swp-tier="card"]) {
+  border-color: rgba(255,255,255,.14);
+  box-shadow: 0 18px 44px -18px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.12);
+}
+:where([data-swp-glass][data-swp-tier="section"]) { border-color: rgba(255,255,255,.25); }
+
+/* Small orange labels (e.g. "WHAT WE DO") lose contrast on a tinted glass over the video: darken them. */
+[data-swp-glass="light"] .text-orange-600,
+[data-swp-glass="light"] .text-orange-700 { color: #9a3412; }
+
+/* With a much more transparent section, dark text sitting directly on the video needs a soft light halo to stay readable. */
+[data-swp-glass="light"][data-swp-tier="section"] :is(h1, h2, h3, h4, p, span, li, label) {
+  text-shadow: 0 0 14px rgba(255,255,255,.65), 0 0 3px rgba(255,255,255,.5);
+}
+[data-swp-glass][data-swp-tier="card"] :is(h1, h2, h3, h4, p, span, li, label) { text-shadow: none; }
